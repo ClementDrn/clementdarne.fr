@@ -9,7 +9,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Hi, I'm Clément and here is my personal website. I am one of the 8 billion human beings populating this beautiful planet we call Earth. Currently passionate about my studies in computer science, I aspire to continue in research.">
+    <meta name="description" content="Hi, I'm Clément, an R&D Engineer in Computer Science, and here is my personal website. I am one of the eight billion human beings populating this beautiful planet we call Earth. Thrived on learning ever more, I research methods to improve AI hardware accelerators.">
     <meta name="author" content="Clément Darne">
     <title>Clément Darne</title>
 

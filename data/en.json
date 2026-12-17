@@ -2,9 +2,9 @@
   "sections": {
     "home": {
       "title": "Hi, I'm **Clément**",
-      "subtitle": "Computer Engineering Student",
+      "subtitle": "R&D Engineer in Computer Science",
       "txt0": "I am one of the",
-      "txt1": "human beings populating this beautiful planet we call **Earth**. Currently passionate about my studies in **computer science**, I aspire to continue in **research**."
+      "txt1": "human beings populating this beautiful planet we call **Earth**. Thrived on learning ever more, I **research** methods to improve **AI hardware accelerators**."
     },
     "projects": {
       "title": "Projects"
@@ -64,7 +64,7 @@
     }
   },
   "today": "today",
-  "population": "8 billion",
+  "population": "eight billion",
   "age": {
     "years": "years",
     "months": "months",
