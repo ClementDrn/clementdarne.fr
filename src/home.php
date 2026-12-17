@@ -63,8 +63,8 @@ function displayBody($langStr = "fr") {
           <div class="language-selector dropdown">
             <button class="dropbtn" aria-label="{$lang['language']}"><i class="bi bi-translate"></i></button>
             <div class="dropdown-content">
-              <a class="language-link" href="/fr" title="Français">Français</a>
-              <a class="language-link" href="/en" title="English">English</a>
+              <a class="language-link" href="/fr/" title="Français">Français</a>
+              <a class="language-link" href="/en/" title="English">English</a>
             </div>
           </div>
         </div>
