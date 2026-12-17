@@ -23,8 +23,6 @@ function getWorldPopulationString(): string {
   $response = curl_exec($curl);
   $err = curl_error($curl);
 
-  curl_close($curl);
-
   $population = '';
   if ($err == '') {
     $array = json_decode($response, true);
