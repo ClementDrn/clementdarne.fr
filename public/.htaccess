@@ -1,0 +1,15 @@
+# Serve index.php when accessing a directory
+DirectoryIndex index.php
+
+# Disable directory listing
+Options -Indexes
+
+# Disable automatic filename negotiation
+Options -MultiViews
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
