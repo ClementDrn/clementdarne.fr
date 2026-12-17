@@ -3,7 +3,7 @@
 require_once __DIR__.'/../vendor/autoload.php';
 require_once __DIR__.'/api.php';
 
-function displayBody($langStr = "fr") {
+function loadLanguage(string $langStr): array {
   // Load language data from $langStr.json
   $langFile = __DIR__ . "/../data/$langStr.json";
   if (!file_exists($langFile)) {
@@ -13,7 +13,10 @@ function displayBody($langStr = "fr") {
   if (!is_array($lang)) {
     die('Invalid JSON format.');
   }
-  
+  return $lang;
+}
+
+function displayBody(string $langStr, array $lang) {
   // Extract language sections for easier use
   $home     = $lang['sections']['home'];
   $projects = $lang['sections']['projects'];

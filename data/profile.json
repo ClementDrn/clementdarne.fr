@@ -1,0 +1,38 @@
+{
+  "site": "https://clementdarne.dev",
+  "person": {
+    "@type": "Person",
+    "@id": "https://clementdarne.dev/#person",
+    "name": "Clément Darne",
+    "givenName": "Clément",
+    "familyName": "Darne",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Inria",
+      "url": "https://www.inria.fr/"
+    },
+    "image": "https://clementdarne.dev/assets/img/clementdarne_2025.jpg",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Grenoble INP – Ensimag"
+    },
+    "knowsAbout": {
+      "fr": [
+        "Intelligence artificielle",
+        "Accélérateurs matériels d'IA",
+        "Systèmes embarqués",
+        "Informatique"
+      ],
+      "en": [
+        "Artificial Intelligence",
+        "AI Hardware Accelerators",
+        "Embedded Systems",
+        "Computer Science"
+      ]
+    },
+    "sameAs": [
+      "https://github.com/ClementDrn",
+      "https://www.linkedin.com/in/clement-darne/"
+    ]
+  }
+}
