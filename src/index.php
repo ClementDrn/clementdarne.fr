@@ -1,25 +1,14 @@
-<?php
-// Uncomment for debugging
-// ini_set('display_errors', '1');
-// ini_set('display_startup_errors', '1');
-// error_reporting(E_ALL);
-
-require_once __DIR__.'/../../src/profile.php';
-require_once __DIR__.'/../../src/home.php';
-$lang = loadLanguage('en');
-$jobTitle = $lang['sections']['home']['subtitle'];
-?>
 <!doctype html>
-<html lang="en">
+<html lang="<?= $langStr ?>">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Hi, I'm Clément, an R&D engineer in computer science specializing in AI hardware accelerators. Discover my projects, research, and my professional background.">
+    <meta name="description" content="<?= htmlspecialchars($lang['sections']['home']['description']) ?>">
     <meta name="author" content="Clément Darne">
     <title>Clément Darne – <?= htmlspecialchars($jobTitle) ?></title>
-    <script type="application/ld+json"><?= profileJsonLd('en', $jobTitle) ?></script>
+    <script type="application/ld+json"><?= profileJsonLd($langStr, $jobTitle) ?></script>
 
-    <link rel="canonical" href="https://clementdarne.dev/en/">
+    <link rel="canonical" href="https://clementdarne.dev/<?= $langStr ?>/">
     <link rel="alternate" hreflang="fr" href="https://clementdarne.dev/fr/"/>
     <link rel="alternate" hreflang="en" href="https://clementdarne.dev/en/"/>
     <link rel="alternate" hreflang="x-default" href="https://clementdarne.dev/en/"/>
@@ -29,7 +18,7 @@ $jobTitle = $lang['sections']['home']['subtitle'];
     <link href="/assets/css/home.css" rel="stylesheet">
   </head>
 
-  <?php displayBody('en', $lang); ?>
+  <?php displayBody($langStr, $lang); ?>
 
   <script type="text/javascript" src="/assets/js/home.js"></script>
 </html>

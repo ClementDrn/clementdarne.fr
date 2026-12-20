@@ -2,31 +2,19 @@
 
 require_once __DIR__.'/../vendor/autoload.php';
 
-function displayProjects($lang = "fr") {
+function displayProjects(string $lang, array $langData) {
   // Load projects from JSON file
   $jsonFile = __DIR__ . '/../data/projects.json';
   if (!file_exists($jsonFile)) {
-    die('Projects JSON file not found.');
+    throw new RuntimeException('Projects JSON file not found.');
   }
 
   $jsonData = file_get_contents($jsonFile);
   $projects = json_decode($jsonData, true);
   if (!is_array($projects)) {
-    die('Invalid JSON format.');
+    throw new RuntimeException('Invalid JSON format.');
   }
   
-  // Load general language data
-  $langFile = __DIR__ . '/../data/' . $lang . '.json'; 
-  if (!file_exists($langFile)) {
-    die('Language file not found.');
-  }
-
-  // Load js object
-  $langData = json_decode(file_get_contents($langFile), true);
-  if (!is_array($langData)) {
-    die('Invalid JSON format.');
-  }
-
   // Sort projects: first by start_year (descending), then by end_year (descending)
   usort($projects, function($a, $b) {
     if ($a['start_year'] === $b['start_year']) {
@@ -73,13 +61,12 @@ function displayProjects($lang = "fr") {
     if ($link != '') {
       $startATag = "<a href='$link' target='_blank'>";
       $endATag = '</a>';
-      $linkIconTag = "<i class='bi bi-box-arrow-up-right'></i>";
+      $linkIconTag = " <i class='bi bi-box-arrow-up-right'></i>";
     }
     
     // Display HTML
     echo <<<HTML
-      <div class='card'>
-        $startATag
+      <div class='card'>$startATag
         <!-- If thumbnail fails, show fallback alt text -->
         <span class="fallback-alt hidden">$name</span>
         <img class='card-image' src='/assets/img/$thumbnail' height='500' width='500' alt='$name'
@@ -90,11 +77,9 @@ function displayProjects($lang = "fr") {
             $description
           </p>
           <div class='card-footer'>
-            <small class='date'>$date</small>
-            $linkIconTag
+            <small class='date'>$date</small>$linkIconTag
           </div>
-        </div>
-        $endATag
+        </div>$endATag
       </div>
     HTML;
   }

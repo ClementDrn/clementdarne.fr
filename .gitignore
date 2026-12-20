@@ -6,3 +6,8 @@
 # Third parties
 /vendor/
 /node_modules/
+
+# Build output
+/public/fr/
+/public/en/
+/public/assets/css/

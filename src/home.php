@@ -1,17 +1,16 @@
 <?php
 
 require_once __DIR__.'/../vendor/autoload.php';
-require_once __DIR__.'/api.php';
 
 function loadLanguage(string $langStr): array {
   // Load language data from $langStr.json
   $langFile = __DIR__ . "/../data/$langStr.json";
   if (!file_exists($langFile)) {
-    die('Language file not found.');
+    throw new RuntimeException("Language file not found: $langFile");
   }
   $lang = json_decode(file_get_contents($langFile), true);
   if (!is_array($lang)) {
-    die('Invalid JSON format.');
+    throw new RuntimeException("Invalid language data: $langFile");
   }
   return $lang;
 }
@@ -25,27 +24,12 @@ function displayBody(string $langStr, array $lang) {
   $shell    = isset($about['shell']) ? $about['shell'] : [];
   $labels   = isset($shell['labels']) ? $shell['labels'] : [];
   
-  // Get world population value
-  $population = getWorldPopulationString();
-  if ($population == '') {
-    $population = $lang['population'];  // default value from JSON
-  }
-  
-  // Calculate age from birthdate (2002-03-24)
-  $birthdate = new DateTime("2002-03-24");
-  $today = new DateTime();
-  $diff = $today->diff($birthdate);
-  $ageStr = "$diff->y " . $lang['age']['years']
-          .", $diff->m " . ($diff->m > 1 ? $lang['age']['months'] : $lang['age']['month'])
-          ." " . $lang['age']['and']
-          ." $diff->d " . ($diff->d > 1 ? $lang['age']['days'] : $lang['age']['day']);
-  
   // Load ASCII portrait from file, if available.
   $asciiPath = __DIR__ . "/../public/assets/img/clementdarne_2025_ascii.txt";
   $asciiPortrait = file_exists($asciiPath) ? file_get_contents($asciiPath) : '';
 
   // Prepare strings
-  $quoteStr = Parsedown::instance()->line($home['txt0']." $population ".$home['txt1']);
+  $quoteStr = Parsedown::instance()->line($home['txt0']." {{population}} ".$home['txt1']);
   $helloStr = Parsedown::instance()->line($home['title']);
 
   // Echo HTML body
@@ -100,7 +84,7 @@ HTML;
   // Include projects section from projects.php
   require_once __DIR__.'/projects.php';
   // Pass the current language parameter to displayProjects()
-  displayProjects($langStr);
+  displayProjects($langStr, $lang);
   
   echo <<<HTML
           </div>
@@ -125,7 +109,7 @@ HTML;
             <div class="shell-content">
               <div class="shell-text">
                 <p><strong>{$labels['user']}</strong> {$shell['user']}</p>
-                <p><strong>{$labels['age']}</strong> $ageStr</p>
+                <p><strong>{$labels['age']}</strong> {{age}}</p>
                 <p><strong>{$labels['height']}</strong> {$shell['height']}</p>
                 <p><strong>{$labels['diploma']}</strong> {$shell['diploma']}</p>
                 <p><strong>{$labels['languages']}</strong> {$shell['languages']}</p>

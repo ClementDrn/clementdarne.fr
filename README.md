@@ -3,9 +3,16 @@
 
 ## Build
 
+Install the build dependencies once from the repository root.
+
+```sh
+composer install
+npm ci
 ```
-npx postcss --use postcss-easing-gradients postcss-nesting --dir ./public/assets/css ./src/assets/css
-```
+
+Run `./scripts/deploy.sh` after editing templates in `src/`, page content in `data/`, or styles in `src/assets/css/`. It generates `public/en/index.php` and `public/fr/index.php` and compiles the stylesheets into `public/assets/css/`.
+
+Run `./scripts/start_server.sh` to preview the built site at `http://localhost:8000`.
 
 ## License
 

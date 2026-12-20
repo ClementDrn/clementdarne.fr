@@ -1,21 +1,31 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-HOME_DIR="$SCRIPT_DIR/.."
-
-ASCII_RED="\033[1;31m"
-ASCII_ORANGE="\033[1;33m"
-ASCCI_GREEN="\033[1;32m"
-ASCII_RESET="\033[0m"
-
-# Check that postcss package is installed
-if ! command -v npx postcss &> /dev/null
-then
-    echo -e "${ASCII_RED}ERROR: PostCSS is not installed. Run 'npm install postcss-cli' to install PostCSS.${ASCII_RESET}"
-    exit
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+if [[ ! -x node_modules/.bin/postcss || ! -f vendor/autoload.php ]]; then
+    echo "Install the build dependencies with npm ci and composer install." >&2
+    exit 1
 fi
 
-# Compile CSS files with following plugins:
-# - postcss-easing-gradients: Add easing gradients to CSS
-npx postcss ${HOME_DIR}/src/assets/css/ --dir ${HOME_DIR}/public/assets/css/ \
-    -u postcss-easing-gradients
+# Stage at the same depth as public/ so relative CSS source maps stay valid.
+build_dir=$(mktemp -d .build.XXXXXXXX)
+trap 'rm -rf -- "$build_dir"' EXIT
+mkdir -p "$build_dir"/{en,fr,assets/css}
+
+for lang in en fr; do
+    # Build page
+    php -d display_errors=stderr scripts/build-page.php "$lang" > "$build_dir/$lang/index.php"
+    # Validate PHP syntax
+    php -l "$build_dir/$lang/index.php"
+done
+
+node_modules/.bin/postcss src/assets/css/*.css --dir "$build_dir/assets/css" \
+    --use postcss-easing-gradients postcss-nesting
+
+mkdir -p public/{en,fr,assets/css}
+for lang in en fr; do
+    mv -- "$build_dir/$lang/index.php" "public/$lang/index.php"
+done
+mv -- "$build_dir"/assets/css/* public/assets/css/
+
+echo "Build completed successfully."

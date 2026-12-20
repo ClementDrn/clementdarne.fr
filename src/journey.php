@@ -38,13 +38,13 @@ function displayJourney($lang = "fr") {
   // Load journey events from JSON file
   $jsonFile = __DIR__ . '/../data/journey.json';
   if (!file_exists($jsonFile)) {
-    die('Journey JSON file not found.');
+    throw new RuntimeException('Journey JSON file not found.');
   }
   $jsonData = file_get_contents($jsonFile);
   $events = json_decode($jsonData, true);
   
   if (!is_array($events)) {
-    die('Invalid JSON format.');
+    throw new RuntimeException('Invalid JSON format.');
   }
 
   function renderEvent($event, $iChild, $nChild, $isParentLast = false, $depth = 0, $lang = "fr") {
