@@ -2,5 +2,8 @@
     "require": {
         "erusev/parsedown": "^1.7",
         "vlucas/phpdotenv": "^5.4"
+    },
+    "require-dev": {
+        "renanbr/bibtex-parser": "^2"
     }
 }

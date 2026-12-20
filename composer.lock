@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d1d3adfffe85dc842f9ec451210c2b35",
+    "content-hash": "bbf5756f34401544aa2d1f9ca8089bbf",
     "packages": [
         {
             "name": "erusev/parsedown",
@@ -543,7 +543,72 @@
             "published-time": "2026-11-23T00:53:39+00:00"
         }
     ],
-    "packages-dev": [],
+    "packages-dev": [
+        {
+            "name": "renanbr/bibtex-parser",
+            "version": "2.3.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/renanbr/bibtex-parser.git",
+                "reference": "b22eed997975d763ed055b7eff69b4b6d83191f0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/renanbr/bibtex-parser/zipball/b22eed997975d763ed055b7eff69b4b6d83191f0",
+                "reference": "b22eed997975d763ed055b7eff69b4b6d83191f0",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.2 | ^8.3 | ^8.4 | ^8.5"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.95.24",
+                "phpstan/phpstan": "^2.2.13",
+                "phpunit/phpunit": "^10.5.47 | ^11.5.26 | ^12.5.34",
+                "ueberdosis/pandoc": "^0.9"
+            },
+            "suggest": {
+                "ueberdosis/pandoc": "Needed to support LaTeX decoder in class RenanBr\\BibTexParser\\Processor\\LatexToUnicodeProcessor"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "RenanBr\\BibTexParser\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Renan de Lima Barbosa",
+                    "email": "renandelima@gmail.com"
+                }
+            ],
+            "description": "BibTex Parser provides an API to read .bib files programmatically",
+            "keywords": [
+                "Bibliography",
+                "bib",
+                "bibtex",
+                "citation",
+                "cite",
+                "latex",
+                "parser"
+            ],
+            "support": {
+                "issues": "https://github.com/renanbr/bibtex-parser/issues",
+                "source": "https://github.com/renanbr/bibtex-parser/tree/2.3.1"
+            },
+            "time": "2026-10-24T09:52:08+00:00",
+            "published-time": "2026-10-24T09:53:26+00:00"
+        }
+    ],
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {},

@@ -383,6 +383,81 @@ h3.nav-title {
 }
 
 /**
+ * Publications section
+ */
+
+#publications {
+
+  ol {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 0 1rem 0 2.25rem;
+  }
+
+  h2 {
+    margin-bottom: 2rem;
+  }
+
+  .publication-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem 1.5rem;
+    padding: 0 1rem;
+    margin: 0 0 3.5rem;
+    font-size: 1rem;
+  }
+
+  .publication-legend li {
+    list-style-position: inside;
+  }
+
+  .publication-conference {
+    list-style-type: square;
+  }
+
+  li::marker {
+    font-size: 1.6em;
+  }
+
+  .publication-conference::marker {
+    color: var(--pale-violet-red);
+  }
+
+  .publication-journal {
+    list-style-type: disc;
+  }
+
+  .publication-journal::marker {
+    color: var(--dark-cyan);
+  }
+
+  ol li + li {
+    margin-top: 1rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  p {
+    font-size: 1.1rem;
+    margin: .25rem 0 0;
+  }
+
+  .publication-details {
+    color: var(--theme-muted);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+}
+
+/**
  * About section
  */
 

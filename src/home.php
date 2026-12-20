@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__.'/../vendor/autoload.php';
+require_once __DIR__.'/publications.php';
 
 function loadLanguage(string $langStr): array {
   // Load language data from $langStr.json
@@ -19,6 +20,8 @@ function displayBody(string $langStr, array $lang) {
   // Extract language sections for easier use
   $home     = $lang['sections']['home'];
   $projects = $lang['sections']['projects'];
+  $publicationLabels = $lang['sections']['publications'];
+  $publications = publicationList(__DIR__.'/../data/publications.bib');
   $about    = $lang['sections']['about'];
   $contact  = $lang['sections']['contact'];
   $shell    = isset($about['shell']) ? $about['shell'] : [];
@@ -44,6 +47,7 @@ function displayBody(string $langStr, array $lang) {
         <div class="row justify-center">
           <nav>
             <a id="nav-projects" class="nav-link" href="#projects" title="{$projects['title']}">{$projects['title']}</a>
+            <a id="nav-publications" class="nav-link" href="#publications">{$publicationLabels['title']}</a>
             <a id="nav-about" class="nav-link" href="#about" title="{$about['title']}">{$about['title']}</a>
             <a id="nav-contact" class="nav-link" href="#contact" title="{$contact['title']}">{$contact['title']}</a>
           </nav>
@@ -88,6 +92,15 @@ HTML;
   
   echo <<<HTML
           </div>
+        </section>
+
+        <section id="publications">
+          <h2>{$publicationLabels['title']}</h2>
+          <ul class="publication-legend">
+            <li class="publication-conference">{$publicationLabels['conference']}</li>
+            <li class="publication-journal">{$publicationLabels['journal']}</li>
+          </ul>
+          {$publications}
         </section>
 
         <section id="about">

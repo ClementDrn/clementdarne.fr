@@ -10,6 +10,11 @@
     "projects": {
       "title": "Projects"
     },
+    "publications": {
+      "title": "Publications",
+      "conference": "Conference papers",
+      "journal": "Journal articles"
+    },
     "about": {
       "title": "About me",
       "easterEgg": "No! Don't press the red button!",
