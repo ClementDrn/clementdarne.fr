@@ -1,9 +1,23 @@
-const navigation = Array.from(document.querySelectorAll('.navigation-bar nav a, #nav-home'), link => ({
+const navigation = Array.from(document.querySelectorAll('.navigation-bar .nav-link, #nav-home'), link => ({
   link,
   section: document.querySelector(link.hash || '#start-page')
 }));
 
 const header = document.querySelector('header.header-fixed');
+const startPage = document.querySelector('#start-page');
+const intro = startPage.querySelector('.row');
+
+// Measure before the initial fragment jump and whenever the menu or intro rewraps.
+function updateLayoutHeights() {
+  const navbarHeight = header.offsetHeight;
+  const introHeight = intro.getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--navbar-height', `${navbarHeight}px`);
+  startPage.style.setProperty('--intro-height', `${introHeight}px`);
+}
+updateLayoutHeights();
+const layoutObserver = new ResizeObserver(updateLayoutHeights);
+layoutObserver.observe(header);
+layoutObserver.observe(intro);
 
 // Add shadow to navbar after scrolling
 window.addEventListener('scroll', function() {
