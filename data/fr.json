@@ -10,6 +10,11 @@
     "projects": {
       "title": "Projets"
     },
+    "publications": {
+      "title": "Publications",
+      "conference": "Articles de conférence",
+      "journal": "Articles de revue"
+    },
     "about": {
       "title": "À propos de moi",
       "easterEgg": "Stop ! N'appuie pas sur le bouton rouge !",
@@ -33,8 +38,8 @@
           "title": "Titre:"
         },
         "user": "Clément DARNE",
-        "height": "1.86 m",
-        "diploma": "DUT Informatique",
+        "height": "1.88 m",
+        "diploma": "Diplôme d'Ingénieur en Informatique",
         "languages": "Français, Anglais, Japonais",
         "hobbies": "Informatique, Photographie, Musique, Jeux vidéo",
         "skills": "Hardware, IA, Systèmes embarqués, Logiciel",

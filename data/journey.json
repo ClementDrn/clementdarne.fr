@@ -285,7 +285,7 @@
       "fr": "3e quête : [Grenoble INP - Ensimag](https://ensimag.grenoble-inp.fr/)",
       "en": "Third Quest: [Grenoble INP - Ensimag](https://ensimag.grenoble-inp.fr/en)"
     },
-    "date": "2022 - 2025",
+    "date": "2022 - 2026",
     "description": {
       "fr": "Conditions de succès : Obtenir le diplôme d'ingénieur",
       "en": "Success criteria: Earn an engineering degree"
@@ -342,13 +342,13 @@
       {
         "type": "exchange",
         "title": {
-          "fr": "Quête secondaire : Échange à [Kobe University](https://www.kobe-u.ac.jp/en/)",
-          "en": "Side Quest: Exchange at [Kobe University](https://www.kobe-u.ac.jp/en/)"
+          "fr": "Quête secondaire accomplie : Échange à [Kobe University](https://www.kobe-u.ac.jp/en/)",
+          "en": "Side Quest Completed: Exchange at [Kobe University](https://www.kobe-u.ac.jp/en/)"
         },
-        "date": "2024",
+        "date": "2024 - 2025",
         "description": {
-          "fr": "Conditions de succès : Parler japonais",
-          "en": "Success criteria: Speak Japanese"
+          "fr": "Objectif de l’échange : parler japonais",
+          "en": "Exchange goal: Speak Japanese"
         },
         "rootColor": "#458e68",
         "color": "#4C9E8F",
@@ -385,7 +385,55 @@
             "icon": "/assets/img/freepik/research.png"
           }
         ]
+      },
+      {
+        "type": "internship",
+        "title": {
+          "fr": "Stage au [National Institute of Informatics](https://www.nii.ac.jp/en/), à Tokyo",
+          "en": "Internship at the [National Institute of Informatics](https://www.nii.ac.jp/en/), Tokyo"
+        },
+        "date": "2025",
+        "description": {
+          "fr": "Dernière étape de la quête Ensimag",
+          "en": "Final stage of the Ensimag quest"
+        },
+        "rootColor": "#458e68",
+        "color": "#458e68",
+        "icon": "/assets/img/freepik/research.png"
       }
     ]
+  },
+  {
+    "type": "school",
+    "title": {
+      "fr": "3e quête accomplie : Diplôme d’ingénieur en informatique",
+      "en": "Third Quest Completed: Engineering Degree in Computer Science"
+    },
+    "date": "2026",
+    "description": {
+      "fr": "Diplôme obtenu à Grenoble INP – Ensimag",
+      "en": "Graduated from Grenoble INP – Ensimag"
+    },
+    "rootColor": "#3C7C44",
+    "color": "#458e68",
+    "icon": "/assets/img/freepik/graduation.png"
+  },
+  {
+    "type": "job",
+    "title": {
+      "fr": "Ingénieur R&D chez [Inria](https://www.inria.fr/)",
+      "en": "R&D Engineer at [Inria](https://www.inria.fr/en)"
+    },
+    "date": {
+      "fr": "Aujourd’hui",
+      "en": "Present"
+    },
+    "description": {
+      "fr": "Nouvelle quête : recherche et développement",
+      "en": "New quest: research and development"
+    },
+    "rootColor": "#3C7C44",
+    "color": "#458e68",
+    "icon": "/assets/img/freepik/laptop.png"
   }
 ]
