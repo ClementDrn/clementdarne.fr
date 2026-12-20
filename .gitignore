@@ -11,3 +11,6 @@
 /public/fr/
 /public/en/
 /public/assets/css/
+
+# Runtime population cache
+/var/population/
