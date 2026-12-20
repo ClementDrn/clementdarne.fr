@@ -44,21 +44,21 @@ function displayBody(string $langStr, array $lang) {
         <h3 class="nav-title">
           <a id="nav-home" class="active" href="#" aria-current="page">Clément Darne</a>
         </h3>
-        <div class="row justify-center">
-          <nav>
-            <a id="nav-projects" class="nav-link" href="#projects" title="{$projects['title']}">{$projects['title']}</a>
-            <a id="nav-publications" class="nav-link" href="#publications">{$publicationLabels['title']}</a>
-            <a id="nav-about" class="nav-link" href="#about" title="{$about['title']}">{$about['title']}</a>
+        <nav>
+          <a id="nav-projects" class="nav-link" href="#projects" title="{$projects['title']}">{$projects['title']}</a>
+          <a id="nav-publications" class="nav-link" href="#publications">{$publicationLabels['title']}</a>
+          <a id="nav-about" class="nav-link" href="#about" title="{$about['title']}">{$about['title']}</a>
+          <div class="nav-actions">
             <a id="nav-contact" class="nav-link" href="#contact" title="{$contact['title']}">{$contact['title']}</a>
-          </nav>
-          <div class="language-selector dropdown">
-            <button class="dropbtn" aria-label="{$lang['language']}"><i class="bi bi-translate"></i></button>
-            <div class="dropdown-content">
-              <a class="language-link" href="/fr/" title="Français">Français</a>
-              <a class="language-link" href="/en/" title="English">English</a>
+            <div class="language-selector dropdown">
+              <button class="dropbtn" aria-label="{$lang['language']}"><i class="bi bi-translate"></i></button>
+              <div class="dropdown-content">
+                <a class="language-link" href="/fr/" title="Français">Français</a>
+                <a class="language-link" href="/en/" title="English">English</a>
+              </div>
             </div>
           </div>
-        </div>
+        </nav>
       </div>
     </header>
 

@@ -26,8 +26,12 @@ strong {
   color: var(--theme-color-light);
 }
 
-section + section {
-  padding-top: 8rem;
+:root {
+  --section-clearance: max(8rem, calc(var(--navbar-height, 0px) + 1rem));
+}
+
+section {
+  padding-block: var(--section-clearance) 8rem;
 }
 
 /*
@@ -43,10 +47,15 @@ section + section {
   z-index: 1000;
 }
 
-nav {
+nav, .nav-actions {
   display: flex;
+  column-gap: 1rem;
+}
+
+nav {
   margin: .5rem 0 0;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
 }
 
@@ -55,6 +64,7 @@ nav {
   max-width: 50em;
   padding: 0 1rem;
   margin: .5rem auto 0;
+  column-gap: 1rem;
   justify-content: center;
 }
 
@@ -67,6 +77,7 @@ h3.nav-title {
   flex: 1;
   font-weight: 500;
   align-self: center;
+  white-space: nowrap;
 
   /* not active selector */
   :not(.active) {
@@ -109,10 +120,6 @@ h3.nav-title {
   border-bottom-color: var(--theme-color-muted);
 }
 
-.nav-link + .nav-link {
-  margin-left: 1rem;
-}
-
 .nav-link.active {
   color: var(--theme-color);
   border-bottom-color: var(--theme-color);
@@ -120,15 +127,14 @@ h3.nav-title {
 
 .language-selector.dropdown {
   position: relative;
-  display: inline-block;
-  margin-left: 1rem;
-  align-content: center;
 
   button.dropbtn {
     background-color: transparent;
     border: none;
     cursor: pointer;
     font-size: 1.5rem;
+    line-height: 1;
+    min-width: 1.5rem;
     color: var(--theme-light);
     padding: 0;
     height: 100%;
@@ -159,7 +165,7 @@ h3.nav-title {
       background-color: var(--theme-color-muted);
     }
   }
-  &:hover .dropdown-content {
+  &:hover .dropdown-content, &:focus-within .dropdown-content {
     display: block;
   }
 }
@@ -170,13 +176,19 @@ h3.nav-title {
  */
 
 #start-page {
+  --viewport-height: 100vh;
+  @supports (height: 100dvh) {
+    --viewport-height: 100dvh;
+  }
+
   display: flex;
-  min-height: 100vh;
-  padding: 0 10vw;
+  /* Center against the full viewport, counting Projects padding only at the bottom. */
+  min-height: calc(var(--viewport-height) - var(--section-clearance));
+  padding-top: max(var(--section-clearance), (var(--viewport-height) - var(--intro-height, 100vh)) / 2);
+  padding-inline: 10vw;
 
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 
   font-size: 1.3rem;
   
@@ -247,17 +259,9 @@ h3.nav-title {
     }
   }
   @media (max-width: 600px) {
-    .row {
-      margin-top: 2rem;
-    }
     img {
       width: 250px;
       height: auto;
-    }
-  }
-  @media (max-width: 400px) {
-    .row {
-      margin-top: 6rem;
     }
   }
 }
@@ -268,8 +272,6 @@ h3.nav-title {
  */
 
 #projects {
-  margin-top: 4rem;
-
   .cards {
     display: flex;
     flex-direction: row;
@@ -787,7 +789,7 @@ footer {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: 8rem 0 .2rem;
+  padding: var(--section-clearance) 0 .2rem;
 
   p {
     margin: 0;
@@ -799,6 +801,7 @@ footer {
 }
 
 .contact-list {
+  scroll-margin-top: var(--section-clearance);
   flex-direction: row;
   justify-content: center;
   width: 90%;

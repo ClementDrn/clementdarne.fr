@@ -30,21 +30,21 @@ require_once __DIR__.'/../../src/age.php';
         <h3 class="nav-title">
           <a id="nav-home" class="active" href="#" aria-current="page">Clément Darne</a>
         </h3>
-        <div class="row justify-center">
-          <nav>
-            <a id="nav-projects" class="nav-link" href="#projects" title="Projects">Projects</a>
-            <a id="nav-publications" class="nav-link" href="#publications">Publications</a>
-            <a id="nav-about" class="nav-link" href="#about" title="About me">About me</a>
+        <nav>
+          <a id="nav-projects" class="nav-link" href="#projects" title="Projects">Projects</a>
+          <a id="nav-publications" class="nav-link" href="#publications">Publications</a>
+          <a id="nav-about" class="nav-link" href="#about" title="About me">About me</a>
+          <div class="nav-actions">
             <a id="nav-contact" class="nav-link" href="#contact" title="Contact">Contact</a>
-          </nav>
-          <div class="language-selector dropdown">
-            <button class="dropbtn" aria-label="Language"><i class="bi bi-translate"></i></button>
-            <div class="dropdown-content">
-              <a class="language-link" href="/fr/" title="Français">Français</a>
-              <a class="language-link" href="/en/" title="English">English</a>
+            <div class="language-selector dropdown">
+              <button class="dropbtn" aria-label="Language"><i class="bi bi-translate"></i></button>
+              <div class="dropdown-content">
+                <a class="language-link" href="/fr/" title="Français">Français</a>
+                <a class="language-link" href="/en/" title="English">English</a>
+              </div>
             </div>
           </div>
-        </div>
+        </nav>
       </div>
     </header>
 
