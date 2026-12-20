@@ -1,0 +1,55 @@
+name: Build deploy branch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-deploy
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Build site
+        run: |
+          composer install --no-interaction --prefer-dist
+          npm ci
+          ./scripts/deploy.sh
+      - name: Publish built site
+        run: |
+          git fetch origin main
+          if [[ $(git rev-parse FETCH_HEAD) != "$GITHUB_SHA" ]]; then
+            echo "A newer main commit is available. Skipping this build."
+            exit 0
+          fi
+
+          git rm --cached -r .github/workflows
+          git add -f public/en/index.php public/fr/index.php public/assets/css/
+          tree=$(git write-tree)
+
+          # Keep each release a child of the previous one for fast-forward pulls.
+          parent=()
+          if git show-ref --verify --quiet refs/remotes/origin/deploy; then
+            if [[ $(git rev-parse 'origin/deploy^{tree}') == "$tree" ]]; then
+              echo "The deploy branch already contains this build."
+              exit 0
+            fi
+            parent=(-p origin/deploy)
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          release=$(git commit-tree "$tree" "${parent[@]}" -m "Build $GITHUB_SHA")
+          git push origin "$release:refs/heads/deploy"
