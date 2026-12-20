@@ -180,8 +180,22 @@ h3.nav-title {
 
   font-size: 1.3rem;
   
-  /* Grading from bg2 to bg1 using postcss-easing-gradients */
-  background: linear-gradient(#2b3339, ease-in-out, #1e2327);
+  /* Ease-in-out gradient from bg2 to bg1. */
+  background: linear-gradient(
+    hsl(205.71, 14%, 19.61%),
+    hsl(205.72, 13.99%, 19.51%) 9.99%,
+    hsl(205.75, 13.96%, 19.22%) 19.07%,
+    hsl(205.79, 13.92%, 18.79%) 27.44%,
+    hsl(205.84, 13.86%, 18.23%) 35.26%,
+    hsl(205.92, 13.79%, 17.57%) 42.72%,
+    hsl(206.01, 13.69%, 16.85%) 50%,
+    hsl(206.12, 13.58%, 16.09%) 57.28%,
+    hsl(206.25, 13.45%, 15.34%) 64.74%,
+    hsl(206.39, 13.31%, 14.65%) 72.56%,
+    hsl(206.52, 13.18%, 14.07%) 80.93%,
+    hsl(206.63, 13.08%, 13.68%) 90.01%,
+    hsl(206.67, 13.04%, 13.53%)
+  );
 
   .row {
     justify-content: center;

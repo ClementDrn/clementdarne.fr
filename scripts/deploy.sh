@@ -20,7 +20,7 @@ for lang in en fr; do
 done
 
 node_modules/.bin/postcss src/assets/css/*.css --dir "$build_dir/assets/css" \
-    --use postcss-easing-gradients postcss-nesting
+    --use postcss-nesting
 
 mkdir -p public/{en,fr,assets/css}
 for lang in en fr; do
