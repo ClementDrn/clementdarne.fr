@@ -1,0 +1,16 @@
+# Sensitive information
+/.env.local
+/.env.local.php
+/.env.*.local
+
+# Third parties
+/vendor/
+/node_modules/
+
+# Build output
+/public/fr/
+/public/en/
+/public/assets/css/
+
+# Runtime population cache
+/var/population/

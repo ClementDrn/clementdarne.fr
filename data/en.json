@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "home": {
+      "title": "Hi, I'm **Clément**",
+      "subtitle": "R&D Engineer in Computer Science",
+      "description": "Hi, I'm Clément, an R&D engineer in computer science specializing in AI hardware accelerators. Discover my projects, research, and my professional background.",
+      "txt0": "I am one of the",
+      "txt1": "human beings populating this beautiful planet we call **Earth**. Thrived on learning ever more, I **research** methods to improve **AI hardware accelerators**."
+    },
+    "projects": {
+      "title": "Projects"
+    },
+    "about": {
+      "title": "About me",
+      "easterEgg": "No! Don't press the red button!",
+      "shell": {
+        "labels": {
+          "user": "User:",
+          "age": "Age:",
+          "height": "Height:",
+          "diploma": "Diploma:",
+          "languages": "Languages:",
+          "hobbies": "Hobbies:",
+          "skills": "Skills:",
+          "objective": "Objective:",
+          "stats": "Stats:",
+          "force": "Strength:",
+          "constitution": "Constitution:",
+          "dexterity": "Dexterity:",
+          "intelligence": "Intelligence:",
+          "wisdom": "Wisdom:",
+          "charisma": "Charisma:",
+          "title": "Title:"
+        },
+        "user": "Clément DARNE",
+        "height": "1.86 m",
+        "diploma": "DUT Computer Science",
+        "languages": "French, English, Japanese",
+        "hobbies": "Computing, Photography, Music, Video Games",
+        "skills": "Hardware, AI, Embedded Systems, Software",
+        "objective": "Become a computer science researcher",
+        "stats": {
+          "force": 9,
+          "constitution": 16,
+          "dexterity": 13,
+          "intelligence": 27,
+          "wisdom": 25,
+          "charisma": 14
+        },
+        "title": "Master of Debugging [INT+5, CHA-5]"
+      }
+    },
+    "contact": {
+      "title": "Contact"
+    }
+  },
+  "licenses": {
+    "icons": {
+      "intro": "Colored icons created by",
+      "author": "Freepik - Flaticon"
+    },
+    "cc": {
+      "introl": "This website is made available under the terms of the",
+      "license": "Creative Commons Attribution 4.0 International License"
+    }
+  },
+  "today": "today",
+  "population": "eight billion",
+  "age": {
+    "years": "years",
+    "months": "months",
+    "month": "month",
+    "days": "days",
+    "day": "day",
+    "and": "and"
+  },
+  "language": "Language"
+}
