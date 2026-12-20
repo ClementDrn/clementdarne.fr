@@ -62,12 +62,13 @@ function displayJourney($lang = "fr") {
     // Get the language-specific title and description
     $title = Parsedown::instance()->line($event['title'][$lang]);
     $description = Parsedown::instance()->line($event['description'][$lang]);
+    $date = is_array($event['date']) ? $event['date'][$lang] : $event['date'];
 
     echo "<div class='body'>";
     echo "<div class='milestone $colorClass'></div>";
     echo "<img class='icon' src='{$event['icon']}' width='128' height='128' alt='icon'/>";
     echo "<div class='content'>";
-    echo "<p class='date'>{$event['date']}</p>";
+    echo "<p class='date'>$date</p>";
     echo "<h3 class='$rootColorClass'>$title</h3>";
     echo "<p>$description</p>";
     echo "</div></div>";  // .content .body 
